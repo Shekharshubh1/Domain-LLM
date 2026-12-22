@@ -9,3 +9,4 @@ accelerate>=1.4.0
 bitsandbytes>=0.46.0
 optuna>=4.2.0
 PyYAML>=6.0
+streamlit>=1.40.0

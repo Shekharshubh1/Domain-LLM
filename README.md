@@ -10,6 +10,7 @@ The example domain is **FlowDesk**, a fictional workflow automation product. The
 - **Evaluation:** exact match, token F1, ROUGE-L, mean generation latency, tokens per second, and peak GPU memory are written to a JSON report.
 - **Hyperparameter search:** Optuna searches learning rate and LoRA rank against validation loss, then writes the best settings and trial history.
 - **Inference:** a command-line answer script loads the quantized base model and optional adapter.
+- **Interactive demo:** a Streamlit playground shows example retrieval on CPU and switches to the trained model when a LoRA adapter is present.
 - **Replaceable data:** train, validation, and test splits are separate JSONL files.
 
 ## Requirements
@@ -76,6 +77,14 @@ python scripts/answer.py "Why did my run fail?" --context "The connection test s
 
 Use `--base-only` for a response from the base model, or `--adapter-dir outputs/another-run` to use a different LoRA adapter.
 
+## Open the interactive demo
+
+```powershell
+python -m streamlit run demo.py
+```
+
+The demo includes quick prompts, optional context, a synthetic knowledge lookup mode that runs without a GPU, and an optional fine-tuned QLoRA mode. After training and evaluation, it also displays the saved quality, speed, and memory metrics. The retrieval demo returns the closest example from the small training set, so treat it as a project showcase rather than a production support system.
+
 ## Dataset format
 
 Each non-empty line is one JSON object. `instruction` and `output` are required; `input` is optional context.
@@ -95,5 +104,6 @@ scripts/train.py            QLoRA SFT
 scripts/evaluate.py         quality and latency evaluation
 scripts/optimize.py         Optuna search
 scripts/answer.py           single-question inference
+demo.py                     interactive Streamlit playground
 src/domain_llm/             config, data, metrics, training, and inference code
 ```
