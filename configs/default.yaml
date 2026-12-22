@@ -1,0 +1,22 @@
+# Example domain: FlowDesk, a fictional workflow automation product.
+# Replace the model and JSONL paths to adapt this project to your own domain.
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+train_file: data/train.jsonl
+eval_file: data/validation.jsonl
+output_dir: outputs/flowdesk-qlora
+
+learning_rate: 0.0002
+num_train_epochs: 3
+max_steps: -1
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+max_length: 1024
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+warmup_ratio: 0.03
+weight_decay: 0.01
+logging_steps: 10
+seed: 42
